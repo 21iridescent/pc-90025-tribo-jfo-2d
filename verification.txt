@@ -1,0 +1,37 @@
+{
+  "selftest": "PASS",
+  "flat_W_net": 0.0,
+  "cos1d_W_net": 0.298741,
+  "cos1d_mu_eff": 1.93344,
+  "cos1d_res_inf": 1.7143975128419697e-09,
+  "cos1d_energy_rel_err": 3.868066561063051e-15,
+  "reversal_diff": 1.2712053631958042e-14,
+  "narrow_dip_refuted_h_min": 0.9999774427831173
+}
+{"name": "lift", "N": 128, "steps": 11, "W_net": 0.542830773128053, "mu_eff": 1.3845237569481466, "res_inf": 8.89713192009367e-10, "energy_rel_err": 2.0457750399162044e-15, "compl_inf": 0.0}
+{"name": "lift", "N": 256, "steps": 17, "W_net": 0.5427645995773102, "mu_eff": 1.3852407770191044, "res_inf": 5.683887138729915e-09, "energy_rel_err": 2.246146867935796e-15, "compl_inf": 0.0}
+{"name": "lift", "N": 512, "steps": 27, "W_net": 0.5427577837847488, "mu_eff": 1.3855464055701543, "res_inf": 2.6811903808265924e-08, "energy_rel_err": 2.7126617392926095e-14, "compl_inf": 0.0}
+{"name": "friction", "N": 128, "steps": 7, "W_net": 0.5078447617690988, "mu_eff": 1.2099693290279532, "res_inf": 1.1746728034722764e-09, "energy_rel_err": 1.7699865480093736e-15, "compl_inf": 0.0}
+{"name": "friction", "N": 256, "steps": 9, "W_net": 0.5077395129518724, "mu_eff": 1.2111716146683582, "res_inf": 5.36609690016121e-09, "energy_rel_err": 1.869846633483005e-14, "compl_inf": 0.0}
+{"name": "friction", "N": 512, "steps": 14, "W_net": 0.5077269096329459, "mu_eff": 1.2115844667541713, "res_inf": 2.9869397621951066e-08, "energy_rel_err": 1.4447763656010317e-14, "compl_inf": 0.0}
+=== Step 1: Artifact SHA-256 checks ===
+[PASS] lift.json: a0e625f397e483e2b53af924ced30042d786ed41308ef3ea43b8d896c7f797a8
+[PASS] friction.json: a787dbf7c4ed396a6b7c7e9a3bee500fae62df554dd890b8fca763b9e7737d4b
+[PASS] multipliers.json: 9b7a965cd52c77911385e1e56b91b4027d6d8c011ea7c27632222efaf8fa60d3
+
+=== Step 2: Independent schema, thickness & Szego audit ===
+[PASS] lift.json: 35 modes valid, h in [1.000042, 2.499954], max(|h_x|/Szego) = 0.793144 <= 1
+[PASS] friction.json: 35 modes valid, h in [1.000032, 2.499986], max(|h_x|/Szego) = 0.567082 <= 1
+
+=== Step 3: Exact-rational Part (b) continuum bounds + negative control ===
+[PASS] Exact Load UB: W_net <= 78715761401849028759/50000000000000000000 = 1.574315228037 < 1.574316
+[PASS] Exact Friction Cert: W_net - (500/183) F <= -19820660762454831/25000000000000000000 < 0  =>  mu_eff > 183/500 = 0.366
+[PASS] Negative control (mu = 184/500 = 0.368): +0.00880293 > 0 (correctly rejected)
+
+=== Step 4: Pinned upstream check.py + independent 128/256/512 crosscheck ===
+[PASS] Upstream check.py SHA-256 verified: 63f66fad02c45ac40fec3e89720c02512a3a95eb64a4de143b4d8d31fea2d03a
+[PASS] Official check.py --refine lift.json: score_pinned=0.542830, refine_256=0.54276460
+[PASS] Official check.py --refine friction.json: score_pinned=1.209970, refine_256=1.21117161
+[PASS] Independent sparse-LU 128/256/512 crosscheck passed.
+
+ALL PC-90025 CHECKS PASSED.

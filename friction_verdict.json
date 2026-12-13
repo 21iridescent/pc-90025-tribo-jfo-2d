@@ -1,0 +1,57 @@
+{
+  "schema_version": "tribo-jfo-v1",
+  "instance": "TRIBO-JFO-FRIC",
+  "valid": true,
+  "sha256": "a787dbf7c4ed396a6b7c7e9a3bee500fae62df554dd890b8fca763b9e7737d4b",
+  "n_modes": 35,
+  "K": 6,
+  "N_pinned": 128,
+  "metric": "mu_eff",
+  "sense": "minimize",
+  "score_raw": 1.2099693290279985,
+  "score_pinned": 1.20997,
+  "record_score": 1.224753,
+  "record_cutoff": 1.223528,
+  "beats_record_cutoff": true,
+  "W_net": 0.507844761769077,
+  "F": 0.6144765856481138,
+  "mu_eff": 1.2099693290279985,
+  "cav_frac": 0.4320068359375,
+  "p_max": 3.3087738809313803,
+  "res_inf": 3.146933380548944e-09,
+  "compl_inf": 0.0,
+  "energy_rel_err": 1.5929878932084825e-15,
+  "newton_iters": 7,
+  "bounds": {
+    "bounds_ok": true,
+    "status": "certified",
+    "method": "exact_chebyshev_bernstein_branch_and_bound",
+    "cert_h_min_lo": 1.0000003092387593,
+    "cert_h_max_hi": 2.499999984508514,
+    "h_min": 1.0000459479455348,
+    "h_min_xy": [
+      0.0273944705940532,
+      0.39739780655676776
+    ],
+    "h_max": 2.4999964742850547,
+    "h_max_xy": [
+      0.40816970269489317,
+      0.3720050620546297
+    ],
+    "max_depth_used": 10,
+    "boxes_processed": 717
+  },
+  "refine_256": {
+    "N": 256,
+    "pde_ok": true,
+    "W_net": 0.5077395129518054,
+    "F": 0.6149596857328339,
+    "mu_eff": 1.2111716146684959,
+    "cav_frac": 0.4305419921875,
+    "res_inf": 1.2716373021248728e-07,
+    "compl_inf": 0.0,
+    "energy_rel_err": 3.5280125160060397e-15,
+    "grid_rel_diff_128_vs_256": 0.0009926633236252605
+  },
+  "refinement_note": "Score is near or beats record_cutoff; automatic N=256 check gives mu_eff=1.211172 (relative grid difference 0.0993% vs N=128). Independent higher-resolution verification is recommended for borderline record claims."
+}
